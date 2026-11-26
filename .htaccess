@@ -1,0 +1,27 @@
+
+# ==========================================
+# CIOBlackoutControl - Security Configuration
+# ==========================================
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "(^\.|composer\.(json|lock)$|\.env|\.sql$|\.log$|\.bak$|\.ini$)">
+    Require all denied
+</FilesMatch>
+
+# Block direct HTTP access to internal directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(includes|config|database|vendor)(/|$) - [F,L,NC]
+</IfModule>
+
+# Prevent access to Git metadata
+RedirectMatch 404 /\.git
+
+# Prevent access to Apache configuration files
+<Files ".htaccess">
+    Require all denied
+</Files>
