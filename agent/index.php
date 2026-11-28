@@ -128,7 +128,7 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="form-group">
           <label for="start_datetime">
-            Début de la panne
+            Début de la panne à l'heure Belge
           </label>
 
           <input
@@ -145,7 +145,7 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="form-group">
           <label for="end_datetime">
-            Fin de la panne <em>*</em>
+            Fin de la panne à l'heure Belge<em>*</em>
           </label>
 
           <input
@@ -199,7 +199,7 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="form-group">
           <label for="start_datetime">
-            Début de la panne <em>*</em>
+            Début de la panne à l'heure Belge<em>*</em>
           </label>
 
           <input
@@ -210,14 +210,14 @@ require __DIR__ . '/../includes/header.php';
             required>
 
           <small class="field-hint">
-            Sélectionnez le début de la panne.
+            Sélectionnez le début de la panne à l'heure Belge.
           </small>
         </div>
 
 
         <div class="form-group">
           <label for="end_datetime">
-            Fin de la panne
+            Fin de la panne à l'heure Belge
           </label>
 
           <input
