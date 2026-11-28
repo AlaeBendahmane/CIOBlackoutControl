@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : jeu. 26 nov. 2026 à 12:14
+-- Généré le : sam. 28 nov. 2026 à 13:58
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -187,7 +187,7 @@ INSERT INTO `agents` (`id`, `agent_id`, `name`, `firstName`, `is_active`, `creat
 (117, 'ID899121', 'MBENGA TSIA', 'Prudence Mauviane', 1, '2026-11-26 08:47:05'),
 (118, 'ID899122', 'KPONTON', 'Marie Laure', 1, '2026-11-26 08:47:05'),
 (119, 'ID899123', 'GHOUDANE', 'Adil', 1, '2026-11-26 08:47:05'),
-(120, 'ID899124', 'NDOLI', 'Asse Suzanne Natacha', 1, '2026-11-26 08:47:05'),
+(120, 'ID899124', 'Asse Suzanne Natacha', 'NDOLI', 1, '2026-11-26 08:47:05'),
 (121, 'ID899125', 'TAHIROU', 'Yameogo', 1, '2026-11-26 08:47:05'),
 (122, 'ID859701', 'HRIMACH', 'Rim', 1, '2026-11-26 08:47:05'),
 (123, 'ID899396', 'MALEKOUDOU', 'Clarence', 1, '2026-11-26 08:47:05'),
@@ -249,7 +249,7 @@ INSERT INTO `agents` (`id`, `agent_id`, `name`, `firstName`, `is_active`, `creat
 (179, 'ID681683', 'SAMBA GABIA', 'Dave Osni', 1, '2026-11-26 08:47:05'),
 (180, 'ID681685', 'ECH-CHIBI', 'Abdelkader', 1, '2026-11-26 08:47:05'),
 (181, 'ID681688', 'ASSANDE MORO', 'Lacina', 1, '2026-11-26 08:47:05'),
-(182, 'ID682045', 'MESSINA MFEGUE', 'Xavier Armel', 1, '2026-11-26 08:47:05'),
+(182, 'ID682045', 'Xavier Armel', 'MESSINA MFEGUE', 1, '2026-11-26 08:47:05'),
 (183, 'ID682046', 'TERGAL', 'Mohamed', 1, '2026-11-26 08:47:05'),
 (184, 'ID682047', 'SOSSAVI', 'Mensah Onarcisse Espoir', 1, '2026-11-26 08:47:05'),
 (185, 'ID683819', 'GHOMRI', 'ACHRAF', 1, '2026-11-26 08:47:05'),
