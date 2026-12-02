@@ -46,7 +46,7 @@ $totalAdmins = (int)$pdo->query('SELECT COUNT(*) FROM admins WHERE is_active=1')
 $totalAdminsDB = (int)$pdo->query('SELECT COUNT(*) FROM admins')->fetchColumn();
 $totalBlackouts = (int)$pdo->query('SELECT COUNT(*) FROM blackouts')->fetchColumn();
 $now = date('Y-m-d H:i:s');
-$activeStmt = $pdo->prepare('SELECT COUNT(*) FROM blackouts WHERE start_datetime <= ? AND end_datetime >= ?');
+$activeStmt = $pdo->prepare('SELECT COUNT(*) FROM blackouts WHERE start_datetime <= ? AND (end_datetime IS NULL OR end_datetime >= ?)');
 $activeStmt->execute([$now, $now]);
 $activeCount = (int)$activeStmt->fetchColumn();
 $upcoming = (int)$pdo->query("SELECT COUNT(*) FROM blackouts WHERE start_datetime > NOW()")->fetchColumn();
