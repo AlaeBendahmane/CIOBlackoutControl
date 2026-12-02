@@ -149,13 +149,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   copyBtn.addEventListener('click', async function () {
 
-    const originalText = copyBtn.innerHTML;
-
     try {
 
       copyBtn.disabled = true;
-      copyBtn.innerHTML = 'Copie...';
-
       const response = await fetch(copyBtn.dataset.url);
 
       if (!response.ok) {
@@ -174,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function () {
         position: "top-end",
         title: `${count} ligne(s) copiée(s) ! Collez dans Excel avec Ctrl+V.`,
         showConfirmButton: false,
-        timer: 1500,
+        timer: 2000,
         customClass: {
           popup: "compact-toast",
           title: "compact-toast-title"
@@ -184,7 +180,6 @@ document.addEventListener('DOMContentLoaded', function () {
       console.log(' Erreur : impossible de copier les données.');
     } finally {
       copyBtn.disabled = false;
-      copyBtn.innerHTML = originalText;
     }
   });
 
