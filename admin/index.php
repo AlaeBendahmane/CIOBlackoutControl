@@ -105,7 +105,7 @@ require __DIR__ . '/../includes/header.php';
                     <span>↓</span>
                     Exporter le CSV
                 </a>
-                <a href="copier.php?<?= e(http_build_query($_GET)) ?>">
+                <a data-url="copier.php?<?= e(http_build_query($_GET)) ?>" id="copyExcelBtn">
                     <span>⧉</span>
                     Copier
                 </a>

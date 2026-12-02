@@ -140,3 +140,52 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  const copyBtn = document.getElementById('copyExcelBtn');
+
+  if (!copyBtn) return;
+
+  copyBtn.addEventListener('click', async function () {
+
+    const originalText = copyBtn.innerHTML;
+
+    try {
+
+      copyBtn.disabled = true;
+      copyBtn.innerHTML = 'Copie...';
+
+      const response = await fetch(copyBtn.dataset.url);
+
+      if (!response.ok) {
+        throw new Error('Erreur lors de la récupération des données.');
+      }
+
+      const data = await response.text();
+
+      await navigator.clipboard.writeText(data);
+
+      const count = data.trim() === ''
+        ? 0
+        : data.split('\n').length;
+      Swal.fire({
+        toast: true,
+        position: "top-end",
+        title: `${count} ligne(s) copiée(s) ! Collez dans Excel avec Ctrl+V.`,
+        showConfirmButton: false,
+        timer: 1500,
+        customClass: {
+          popup: "compact-toast",
+          title: "compact-toast-title"
+        }
+      });
+    } catch (error) {
+      console.log(' Erreur : impossible de copier les données.');
+    } finally {
+      copyBtn.disabled = false;
+      copyBtn.innerHTML = originalText;
+    }
+  });
+
+});

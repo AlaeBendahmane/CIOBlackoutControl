@@ -1021,6 +1021,8 @@ tbody tr:hover {
     border-radius: 7px;
     font-size: 14px;
     white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
 }
 
 .dropdown-menu a:hover {
@@ -1054,4 +1056,23 @@ tbody tr:hover {
     background: var(--blue);
     color: #fff;
     transform: rotate(45deg);
+}
+
+
+.swal2-popup.compact-toast {
+  padding: 6px 12px;
+  min-height: unset;
+}
+
+.swal2-title.compact-toast-title {
+  font-size: 0.875rem;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.compact-toast .swal2-icon {
+  width: 1.25em;
+  height: 1.25em;
+  min-width: 1.25em;
+  margin: 0 8px 0 0;
 }
