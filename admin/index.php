@@ -51,8 +51,26 @@ $activeStmt->execute([$now, $now]);
 $activeCount = (int)$activeStmt->fetchColumn();
 $upcoming = (int)$pdo->query("SELECT COUNT(*) FROM blackouts WHERE start_datetime > NOW()")->fetchColumn();
 $adminView = true;
+$agentsStmt = $pdo->query(
+    'SELECT id, agent_id, name, firstName, is_active, created_at
+     FROM agents
+     ORDER BY name ASC, firstName ASC'
+);
+$agents = $agentsStmt->fetchAll(PDO::FETCH_ASSOC);
+$agentsCsrf = csrf_token();
+
 require __DIR__ . '/../includes/header.php';
 ?>
+<script id="agents-data" type="application/json">
+    <?=
+    json_encode(
+        $agents,
+        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+    )
+    ?>
+</script>
+
+<meta name="agents-csrf" content="<?= e($agentsCsrf) ?>">
 <div class="page-heading">
     <div>
         <div class="eyebrow"><span class="eyebrow-line"></span> ESPACE DE TRAVAIL DE L'ADMINISTRATEUR</div>
@@ -188,5 +206,4 @@ require __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 </section>
 
-<?php require __DIR__ . '/../includes/modalAgents.php'; ?>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
