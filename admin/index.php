@@ -44,12 +44,9 @@ $totalAgents = (int)$pdo->query('SELECT COUNT(*) FROM agents WHERE is_active=1')
 $totalAgentsDB = (int)$pdo->query('SELECT COUNT(*) FROM agents')->fetchColumn();
 $totalAdmins = (int)$pdo->query('SELECT COUNT(*) FROM admins WHERE is_active=1')->fetchColumn();
 $totalAdminsDB = (int)$pdo->query('SELECT COUNT(*) FROM admins')->fetchColumn();
-$totalBlackouts = (int)$pdo->query('SELECT COUNT(*) FROM blackouts')->fetchColumn();
 $now = date('Y-m-d H:i:s');
 $activeStmt = $pdo->prepare('SELECT COUNT(*) FROM blackouts WHERE start_datetime <= ? AND (end_datetime IS NULL OR end_datetime >= ?)');
 $activeStmt->execute([$now, $now]);
-$activeCount = (int)$activeStmt->fetchColumn();
-$upcoming = (int)$pdo->query("SELECT COUNT(*) FROM blackouts WHERE start_datetime > NOW()")->fetchColumn();
 $adminView = true;
 $agentsStmt = $pdo->query(
     'SELECT id, agent_id, name, firstName, is_active, created_at
@@ -107,9 +104,6 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 <div class="stats-grid">
-    <!-- <div class="stat-card"><span class="stat-label">TOTAL BLACKOUTS</span><strong><?= $totalBlackouts ?></strong><span class="stat-note">All-time submissions</span></div> -->
-    <!-- <div class="stat-card"><span class="stat-label">ACTIVE RIGHT NOW</span><strong class="stat-active"><?= $activeCount ?></strong><span class="stat-note">Currently in blackout</span></div> -->
-    <!-- <div class="stat-card"><span class="stat-label">UPCOMING</span><strong><?= $upcoming ?></strong><span class="stat-note">Scheduled in the future</span></div> -->
     <div class="stat-card stat-card-settings">
         <a class="stat-settings-btn" title="Gérer les agents" id="manageAgentsBtn">
             ⚙
