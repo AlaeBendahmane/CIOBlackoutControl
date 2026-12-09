@@ -46,6 +46,7 @@ $stmtStart = $pdo->prepare(
      FROM blackouts
      WHERE id = ?
        AND agent_id = ?
+        AND isShown = 1
        AND end_datetime IS NULL'
 );
 

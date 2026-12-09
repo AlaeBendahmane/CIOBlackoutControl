@@ -5,6 +5,7 @@ if (!empty($_SESSION['agent_pk'])) {
     'SELECT id
          FROM blackouts
          WHERE agent_id = ?
+           AND isShown = 1
            AND end_datetime IS NULL
          ORDER BY start_datetime DESC
          LIMIT 1'
@@ -40,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'SELECT id
                  FROM blackouts
                  WHERE agent_id = ?
+                   AND isShown = 1
                    AND end_datetime IS NULL
                  ORDER BY start_datetime DESC
                  LIMIT 1'

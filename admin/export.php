@@ -35,7 +35,8 @@ if (!empty($_GET['q'])) {
 
 $sql = 'SELECT a.agent_id, a.name, a.firstName, b.start_datetime, b.end_datetime, b.comment
         FROM blackouts b
-        JOIN agents a ON a.id = b.agent_id'
+        JOIN agents a ON a.id = b.agent_id
+        AND b.isShown = 1'
     . ($where ? ' WHERE ' . implode(' AND ', $where) : '')
     . ' ORDER BY b.start_datetime DESC';
 

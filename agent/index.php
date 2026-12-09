@@ -15,6 +15,7 @@ if (isset($_GET['finish'])) {
          FROM blackouts
          WHERE id = ?
            AND agent_id = ?
+           AND isShown = 1
            AND end_datetime IS NULL'
   );
 
@@ -31,6 +32,7 @@ $stmt = $pdo->prepare(
   'SELECT id, start_datetime, end_datetime, comment, created_at
      FROM blackouts
      WHERE agent_id = ?
+        AND isShown = 1
      ORDER BY start_datetime DESC'
 );
 

@@ -33,7 +33,7 @@ if ($to !== '') {
     $where[] = 'b.start_datetime <= ?';
     $params[] = $to . ' 23:59:59';
 }
-$sql = 'SELECT b.*, a.agent_id ,a.name , a.firstName FROM blackouts b JOIN agents a ON a.id=b.agent_id';
+$sql = 'SELECT b.*, a.agent_id ,a.name , a.firstName FROM blackouts b JOIN agents a ON a.id=b.agent_id AND b.isShown = 1';
 if ($where) $sql .= ' WHERE ' . implode(' AND ', $where);
 $sql .= ' ORDER BY b.start_datetime DESC';
 $stmt = $pdo->prepare($sql);
@@ -45,7 +45,7 @@ $totalAgentsDB = (int)$pdo->query('SELECT COUNT(*) FROM agents')->fetchColumn();
 $totalAdmins = (int)$pdo->query('SELECT COUNT(*) FROM admins WHERE is_active=1')->fetchColumn();
 $totalAdminsDB = (int)$pdo->query('SELECT COUNT(*) FROM admins')->fetchColumn();
 $now = date('Y-m-d H:i:s');
-$activeStmt = $pdo->prepare('SELECT COUNT(*) FROM blackouts WHERE start_datetime <= ? AND (end_datetime IS NULL OR end_datetime >= ?)');
+$activeStmt = $pdo->prepare('SELECT COUNT(*) FROM blackouts WHERE start_datetime <= ? AND isShown = 1 AND (end_datetime IS NULL OR end_datetime >= ?)');
 $activeStmt->execute([$now, $now]);
 $adminView = true;
 $agentsStmt = $pdo->query(
@@ -148,6 +148,10 @@ require __DIR__ . '/../includes/header.php';
                 <a data-url="copier.php?<?= e(http_build_query($_GET)) ?>" id="copyExcelBtn">
                     <span>⧉</span>
                     Copier
+                </a>
+                <a id="clearHistoryBtn">
+                    <span>X</span>
+                    Vider
                 </a>
             </div>
         </div>
