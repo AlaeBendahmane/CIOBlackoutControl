@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1:3306
--- Généré le : sam. 28 nov. 2026 à 13:58
+-- Généré le : mer. 09 déc. 2026 à 11:26
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
 
@@ -36,14 +36,15 @@ CREATE TABLE IF NOT EXISTS `admins` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `admins`
 --
 
 INSERT INTO `admins` (`id`, `username`, `password_hash`, `is_active`, `created_at`) VALUES
-(1, 'its', '$2y$10$FToRpzwacwy91MDiIRRMUuFXh4314UeWtAINfhnO5EgUNFyPeF5FC', 1, '2026-11-26 12:09:17');
+(1, 'its', '$2y$10$FToRpzwacwy91MDiIRRMUuFXh4314UeWtAINfhnO5EgUNFyPeF5FC', 1, '2026-11-26 12:09:17'),
+(2, 'admin', '$2y$10$cFpa7n7F6eJoMhpNanHw2uziq6iXIwuSukVzSc1ORkwwZuniT3rAK', 1, '2026-12-09 09:52:56');
 
 -- --------------------------------------------------------
 
@@ -61,7 +62,7 @@ CREATE TABLE IF NOT EXISTS `agents` (
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `agent_id` (`agent_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=193 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=194 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Déchargement des données de la table `agents`
@@ -139,7 +140,7 @@ INSERT INTO `agents` (`id`, `agent_id`, `name`, `firstName`, `is_active`, `creat
 (69, 'ID887986', 'NGAGUENE', 'Rachel Pamela', 1, '2026-11-26 08:47:05'),
 (70, 'ID875762', 'MALLOUKI', 'Soukaina', 1, '2026-11-26 08:47:05'),
 (71, 'ID889533', 'YANN CEDRIC', 'MANGRE', 1, '2026-11-26 08:47:05'),
-(72, 'ID889525', 'EL HASSAN', 'BALLOUK', 1, '2026-11-26 08:47:05'),
+(72, 'ID889525', 'EL HASSAN', 'BALLOUK', 0, '2026-11-26 08:47:05'),
 (73, 'ID891398', 'NIAGNE', 'Djeson Chris Marius', 1, '2026-11-26 08:47:05'),
 (74, 'ID891404', 'LAZRAK', 'Khalil', 1, '2026-11-26 08:47:05'),
 (75, 'ID893747', 'NAJM', 'Ouijdane', 1, '2026-11-26 08:47:05'),
@@ -221,7 +222,7 @@ INSERT INTO `agents` (`id`, `agent_id`, `name`, `firstName`, `is_active`, `creat
 (151, 'ID680523', 'BOULAMANE', 'Aimad', 1, '2026-11-26 08:47:05'),
 (152, 'ID680524', 'DJOLO', 'Tra Lorraine', 1, '2026-11-26 08:47:05'),
 (153, 'ID680550', 'SOULÉ', 'Nazid', 1, '2026-11-26 08:47:05'),
-(154, 'ID680526', 'ABABOU', 'Asaad', 1, '2026-11-26 08:47:05'),
+(154, 'ID680526', 'ABABOU', 'Asaad', 0, '2026-11-26 08:47:05'),
 (155, 'ID680528', 'DIRABOU OPHELIE', 'Lucrece', 1, '2026-11-26 08:47:05'),
 (156, 'ID680529', 'RGUIE', 'Meryem', 1, '2026-11-26 08:47:05'),
 (157, 'ID680530', 'MOKPEM WANGAIBOY', 'Baudelaire Incarné', 1, '2026-11-26 08:47:05'),
