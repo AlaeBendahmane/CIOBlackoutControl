@@ -468,3 +468,339 @@ document.addEventListener('DOMContentLoaded', function () {
 
   manageBtn.addEventListener('click', () => showAgents());
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    const manageAdminsBtn = document.getElementById('manageAdminsBtn');
+
+    if (!manageAdminsBtn) return;
+
+    const csrfToken = document.querySelector(
+        'meta[name="admins-csrf"]'
+    ).content;
+
+    let admins = JSON.parse(
+        document.getElementById('admins-data').textContent
+    );
+
+    function escapeAdminHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, function (char) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            }[char];
+        });
+    }
+
+    function updateAdminsCounter() {
+        const counter = document.getElementById('totalAdminsCount');
+
+        if (!counter) return;
+
+        const active = admins.filter(
+            admin => Number(admin.is_active) === 1
+        ).length;
+
+        counter.textContent = `${active}/${admins.length}`;
+    }
+
+    function adminsTable(search = '') {
+        const filtered = admins.filter(admin =>
+            admin.username.toLowerCase().includes(search.toLowerCase())
+        );
+
+        if (!filtered.length) {
+            return `
+                <div class="admins-empty">
+                    Aucun administrateur trouvé.
+                </div>
+            `;
+        }
+
+        return `
+            <div class="admins-table-wrap">
+                <table class="admins-table">
+                    <thead>
+                        <tr>
+                            <th>Nom d'utilisateur</th>
+                            <th>Date de création</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtered.map(admin => {
+                            const active = Number(admin.is_active) === 1;
+
+                            return `
+                                <tr>
+                                    <td>
+                                        <strong>${escapeAdminHTML(admin.username)}</strong>
+                                    </td>
+
+                                    <td>
+                                        ${escapeAdminHTML(admin.created_at)}
+                                    </td>
+
+                                    <td>
+                                        <span class="admin-status ${active ? 'active' : 'inactive'}">
+                                            ${active ? 'Actif' : 'Inactif'}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="admin-actions">
+                                            <button
+                                                type="button"
+                                                class="admin-edit-btn"
+                                                data-action="edit"
+                                                data-id="${Number(admin.id)}"
+                                            >
+                                                Modifier
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                class="${active ? 'admin-deactivate-btn' : 'admin-activate-btn'}"
+                                                data-action="${active ? 'deactivate' : 'activate'}"
+                                                data-id="${Number(admin.id)}"
+                                            >
+                                                ${active ? 'Désactiver' : 'Activer'}
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    async function sendAdminAction(data) {
+        const response = await fetch('admin_action.php', {
+            method: 'POST',
+            body: data
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || 'Une erreur est survenue.');
+        }
+
+        admins = result.admins;
+        updateAdminsCounter();
+
+        return result;
+    }
+
+    function showAdmins(search = '') {
+        Swal.fire({
+            title: 'Gestion des administrateurs',
+            html: `
+                <div class="admins-toolbar">
+                    <input
+                        type="text"
+                        id="adminSearch"
+                        placeholder="Rechercher un administrateur..."
+                        value="${escapeAdminHTML(search)}"
+                    >
+
+                    <button type="button" id="addAdminBtn">
+                        + Ajouter un administrateur
+                    </button>
+                </div>
+
+                <div id="adminsTableContent">
+                    ${adminsTable(search)}
+                </div>
+            `,
+            width: 1050,
+            showConfirmButton: false,
+            showCloseButton: true,
+            customClass: {
+                popup: 'admins-swal-popup'
+            },
+            didOpen: () => {
+                const searchInput = document.getElementById('adminSearch');
+                const addBtn = document.getElementById('addAdminBtn');
+                const tableContent = document.getElementById('adminsTableContent');
+
+                searchInput.addEventListener('input', function () {
+                    tableContent.innerHTML = adminsTable(this.value);
+                });
+
+                addBtn.addEventListener('click', function () {
+                    adminForm();
+                });
+
+                tableContent.addEventListener('click', function (event) {
+                    const button = event.target.closest('button[data-action]');
+
+                    if (!button) return;
+
+                    const id = Number(button.dataset.id);
+                    const action = button.dataset.action;
+
+                    if (action === 'edit') {
+                        const admin = admins.find(item => Number(item.id) === id);
+
+                        if (admin) adminForm(admin);
+                    } else {
+                        changeAdminStatus(id, action);
+                    }
+                });
+            }
+        });
+    }
+
+    function adminForm(admin = null) {
+        const editing = Boolean(admin);
+
+        Swal.fire({
+            title: editing ? 'Modifier l’administrateur' : 'Ajouter un administrateur',
+            width: 520,
+            showCancelButton: true,
+            confirmButtonText: editing ? 'Enregistrer' : 'Ajouter',
+            cancelButtonText: 'Annuler',
+            focusConfirm: false,
+            customClass: {
+                popup: 'admins-swal-popup'
+            },
+            html: `
+                <div class="admin-form">
+                    <label for="adminUsername">Nom d'utilisateur</label>
+                    <input
+                        id="adminUsername"
+                        class="swal2-input"
+                        maxlength="80"
+                        value="${editing ? escapeAdminHTML(admin.username) : ''}"
+                        placeholder="Nom d'utilisateur"
+                    >
+
+                    <label for="adminPassword">
+                        ${editing ? 'Nouveau mot de passe (facultatif)' : 'Mot de passe'}
+                    </label>
+
+                    <input
+                        id="adminPassword"
+                        class="swal2-input"
+                        type="password"
+                        placeholder="${editing ? 'Laisser vide pour conserver le mot de passe' : '8 caractères minimum'}"
+                        autocomplete="new-password"
+                    >
+                </div>
+            `,
+            preConfirm: () => {
+                const username = document.getElementById('adminUsername').value.trim();
+                const password = document.getElementById('adminPassword').value;
+
+                if (!username) {
+                    Swal.showValidationMessage('Veuillez saisir un nom d’utilisateur.');
+                    return false;
+                }
+
+                if (!editing && password.length < 8) {
+                    Swal.showValidationMessage('Le mot de passe doit contenir au moins 8 caractères.');
+                    return false;
+                }
+
+                if (editing && password !== '' && password.length < 8) {
+                    Swal.showValidationMessage('Le nouveau mot de passe doit contenir au moins 8 caractères.');
+                    return false;
+                }
+
+                return { username, password };
+            }
+        }).then(async result => {
+            if (!result.isConfirmed) {
+                showAdmins();
+                return;
+            }
+
+            const data = new FormData();
+
+            data.append('csrf_token', csrfToken);
+            data.append('action', editing ? 'update' : 'add');
+            data.append('username', result.value.username);
+            data.append('password', result.value.password);
+
+            if (editing) {
+                data.append('admin_pk', admin.id);
+            }
+
+            try {
+                const response = await sendAdminAction(data);
+
+                await Swal.fire({
+                    icon: 'success',
+                    title: 'Succès',
+                    text: response.message,
+                    timer: 1300,
+                    showConfirmButton: false
+                });
+
+                showAdmins();
+            } catch (error) {
+                await Swal.fire('Erreur', error.message, 'error');
+                showAdmins();
+            }
+        });
+    }
+
+    async function changeAdminStatus(id, action) {
+        const admin = admins.find(item => Number(item.id) === id);
+
+        if (!admin) return;
+
+        const isDeactivating = action === 'deactivate';
+
+        const result = await Swal.fire({
+            title: isDeactivating ? 'Désactiver ce compte ?' : 'Réactiver ce compte ?',
+            text: `Voulez-vous ${isDeactivating ? 'désactiver' : 'réactiver'} le compte de ${admin.username} ?`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: isDeactivating ? 'Désactiver' : 'Réactiver',
+            cancelButtonText: 'Annuler',
+            confirmButtonColor: isDeactivating ? '#C1502E' : '#1D5C63'
+        });
+
+        if (!result.isConfirmed) {
+            showAdmins();
+            return;
+        }
+
+        const data = new FormData();
+
+        data.append('csrf_token', csrfToken);
+        data.append('action', action);
+        data.append('admin_pk', id);
+
+        try {
+            const response = await sendAdminAction(data);
+
+            await Swal.fire({
+                icon: 'success',
+                title: 'Succès',
+                text: response.message,
+                timer: 1200,
+                showConfirmButton: false
+            });
+
+            showAdmins();
+        } catch (error) {
+            await Swal.fire('Erreur', error.message, 'error');
+            showAdmins();
+        }
+    }
+
+    manageAdminsBtn.addEventListener('click', function () {
+        showAdmins();
+    });
+
+    updateAdminsCounter();
+});

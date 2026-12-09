@@ -59,6 +59,24 @@ $agentsStmt = $pdo->query(
 $agents = $agentsStmt->fetchAll(PDO::FETCH_ASSOC);
 $agentsCsrf = csrf_token();
 
+$adminsStmt = $pdo->query("
+    SELECT id, username, is_active, created_at
+    FROM admins
+    ORDER BY username ASC
+");
+
+$admins = $adminsStmt->fetchAll(PDO::FETCH_ASSOC);
+
+$totalAdmins = (int) $pdo->query(
+    "SELECT COUNT(*) FROM admins WHERE is_active = 1"
+)->fetchColumn();
+
+$totalAdminsDB = (int) $pdo->query(
+    "SELECT COUNT(*) FROM admins"
+)->fetchColumn();
+
+$adminsCsrf = csrf_token();
+
 require __DIR__ . '/../includes/header.php';
 ?>
 <script id="agents-data" type="application/json">
@@ -71,6 +89,17 @@ require __DIR__ . '/../includes/header.php';
 </script>
 
 <meta name="agents-csrf" content="<?= e($agentsCsrf) ?>">
+
+<script id="admins-data" type="application/json">
+    <?=
+    json_encode(
+        $admins,
+        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT
+    )
+    ?>
+</script>
+
+<meta name="admins-csrf" content="<?= e($adminsCsrf) ?>">
 <div class="page-heading">
     <div>
         <div class="eyebrow"><span class="eyebrow-line"></span> ESPACE DE TRAVAIL DE L'ADMINISTRATEUR</div>
@@ -78,7 +107,6 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 <div class="stats-grid">
-    <!-- <div class="stat-card"><span class="stat-label">Agents</span><strong><?= $totalAgents ?>/<?= $totalAgentsDB ?></strong><span class="stat-note">Comptes d'agents actifs</span></div> -->
     <!-- <div class="stat-card"><span class="stat-label">TOTAL BLACKOUTS</span><strong><?= $totalBlackouts ?></strong><span class="stat-note">All-time submissions</span></div> -->
     <!-- <div class="stat-card"><span class="stat-label">ACTIVE RIGHT NOW</span><strong class="stat-active"><?= $activeCount ?></strong><span class="stat-note">Currently in blackout</span></div> -->
     <!-- <div class="stat-card"><span class="stat-label">UPCOMING</span><strong><?= $upcoming ?></strong><span class="stat-note">Scheduled in the future</span></div> -->
@@ -91,14 +119,14 @@ require __DIR__ . '/../includes/header.php';
         <span class="stat-note">Comptes d'agents actifs</span>
     </div>
     <!--  -->
-    <!-- <div class="stat-card stat-card-settings">
-        <a href="agents.php" class="stat-settings-btn" title="Gérer les administrateurs">
+    <div class="stat-card stat-card-settings">
+        <a class="stat-settings-btn" title="Gérer les administrateurs" id="manageAdminsBtn">
             ⚙
         </a>
         <span class="stat-label">Administrateurs</span>
         <strong><?= $totalAdmins ?>/<?= $totalAdminsDB ?></strong>
         <span class="stat-note">Comptes d'administrateurs actifs</span>
-    </div> -->
+    </div>
     <!--  -->
 </div>
 <section class="content-card">

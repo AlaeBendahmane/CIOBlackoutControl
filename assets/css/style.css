@@ -542,6 +542,11 @@ body {
     position: relative;
 }
 
+.table-wrap table thead tr th {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
 /* Keep action column fixed on the right */
 .sticky-action {
     position: sticky;
@@ -595,7 +600,8 @@ tbody tr:last-child td {
     border-bottom: 0
 }
 
-tbody tr:hover {
+tbody tr:hover,
+.admins-table tbody tr:hover {
     background: #fbfcfe
 }
 
@@ -1077,18 +1083,21 @@ tbody tr:hover {
     margin: 0 8px 0 0;
 }
 
-.agents-swal-popup {
+.agents-swal-popup,
+.admins-swal-popup {
     border-radius: 18px !important;
     padding: 25px !important;
 }
 
-.agents-toolbar {
+.agents-toolbar,
+.admins-toolbar {
     display: flex;
     gap: 12px;
     margin-bottom: 18px;
 }
 
-.agents-toolbar input {
+.agents-toolbar input,
+.admins-toolbar input {
     flex: 1;
     min-width: 0;
     padding: 12px 14px;
@@ -1097,7 +1106,8 @@ tbody tr:hover {
     font-size: 14px;
 }
 
-.agents-toolbar button {
+.agents-toolbar button,
+.admins-toolbar button {
     border: 0;
     border-radius: 9px;
     padding: 0 18px;
@@ -1107,12 +1117,14 @@ tbody tr:hover {
     cursor: pointer;
 }
 
-.agents-table-wrap {
+.agents-table-wrap,
+.admins-table-wrap {
     max-height: 420px;
     overflow: auto
 }
 
-.agents-table {
+.agents-table,
+.admins-table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
@@ -1120,7 +1132,9 @@ tbody tr:hover {
 }
 
 .agents-table th,
-.agents-table td {
+.agents-table td,
+.admins-table th,
+.admins-table td {
     padding: 13px 10px;
     border-bottom: 1px solid var(--line);
 }
@@ -1135,7 +1149,8 @@ tbody tr:hover {
     text-transform: uppercase;
 }
 
-.agent-status {
+.agent-status,
+.admin-status {
     display: inline-block;
     padding: 5px 9px;
     border-radius: 20px;
@@ -1143,21 +1158,26 @@ tbody tr:hover {
     font-weight: 600;
 }
 
-.agent-status.active {
+.agent-status.active,
+.admin-status.active {
     background: #E4EEEC;
     color: #1D5C63;
 }
 
-.agent-status.inactive {
+.agent-status.inactive,
+.admin-status.inactive {
+
     background: #FBE7DF;
     color: #C1502E;
 }
 
-.agent-actions {
+.agent-actions,
+.admin-actions {
     white-space: nowrap;
 }
 
-.agent-actions button {
+.agent-actions button,
+.admin-actions button {
     padding: 7px 10px;
     border: 0;
     border-radius: 7px;
@@ -1166,40 +1186,56 @@ tbody tr:hover {
     margin: 2px;
 }
 
-.agent-edit {
+.agent-edit,
+.admin-edit-btn {
     background: #E4EEEC;
     color: #1D5C63;
 }
 
-.agent-deactivate {
+.agent-deactivate,
+.admin-deactivate-btn {
     background: #FBE7DF;
     color: #C1502E;
 }
 
-.agent-activate {
+.agent-activate,
+.admin-activate-btn {
     background: #E4EEEC;
     color: #1D5C63;
 }
 
-.agents-empty {
+.agents-empty,
+.admins-empty {
     text-align: center;
     padding: 25px !important;
     color: #93a0b2;
 }
 
-.agent-form {
+.agent-form,
+.admin-form {
     text-align: left;
 }
 
-.agent-form label {
+.agent-form label,
+.admin-form label {
     display: block;
     margin: 12px 0 5px;
     font-size: 13px;
     font-weight: 600;
 }
 
-.agent-form .swal2-input {
+.agent-form .swal2-input,
+.admin-form .swal2-input {
     width: 100%;
     box-sizing: border-box;
     margin: 0;
+}
+
+.admins-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    font-size: 11px;
+    text-transform: uppercase;
+    box-shadow: 0 1px 0 #E3D8BF;
 }
