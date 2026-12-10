@@ -858,3 +858,131 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const csrfToken = document.querySelector(
+    'meta[name="admins-csrf"]'
+  )?.content;
+
+  function escapeCloseHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#039;'
+    })[char]);
+  }
+
+  function getLocalDateTime() {
+    const now = new Date();
+    const offset = now.getTimezoneOffset() * 60000;
+    return new Date(now.getTime() - offset)
+      .toISOString()
+      .slice(0, 16);
+  }
+
+  document.addEventListener('click', async function (event) {
+    const button = event.target.closest('.close-blackout-btn');
+
+    if (!button) return;
+
+    const blackoutId = button.dataset.id;
+    const startDate = button.dataset.start;
+    const comment = button.dataset.comment || '';
+
+    const result = await Swal.fire({
+      title: 'Clôturer le blackout',
+      width: 550,
+      html: `
+                <div class="admin-close-form">
+                    <label>Date et heure de début</label>
+                    <input
+                        class="swal2-input"
+                        type="datetime-local"
+                        value="${escapeCloseHTML(startDate)}"
+                        disabled
+                    >
+
+                    <label>Date et heure de fin</label>
+                    <input
+                        class="swal2-input"
+                        id="adminEndDate"
+                        type="datetime-local"
+                        min="${escapeCloseHTML(startDate)}"
+                        value="${getLocalDateTime()}"
+                    >
+
+                    <label>Commentaire</label>
+                    <textarea
+                        class="swal2-textarea"
+                        id="adminCloseComment"
+                        maxlength="500"
+                        placeholder="Commentaire facultatif..."
+                    >${escapeCloseHTML(comment)}</textarea>
+                </div>
+            `,
+      showCancelButton: true,
+      confirmButtonText: 'Confirmer la clôture',
+      cancelButtonText: 'Annuler',
+      confirmButtonColor: '#1D5C63',
+      focusConfirm: false,
+
+      preConfirm: () => {
+        const endDate = document.getElementById('adminEndDate').value;
+        const newComment = document.getElementById('adminCloseComment').value;
+
+        if (!endDate) {
+          Swal.showValidationMessage('Veuillez saisir la date de fin.');
+          return false;
+        }
+
+        if (endDate <= startDate) {
+          Swal.showValidationMessage(
+            'La date de fin doit être postérieure à la date de début.'
+          );
+          return false;
+        }
+
+        return {
+          endDate,
+          comment: newComment
+        };
+      }
+    });
+
+    if (!result.isConfirmed) return;
+
+    const formData = new FormData();
+    formData.append('csrf_token', csrfToken);
+    formData.append('blackout_id', blackoutId);
+    formData.append('end_datetime', result.value.endDate);
+    formData.append('comment', result.value.comment);
+
+    try {
+      const response = await fetch('close_blackout.php', {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Une erreur est survenue.');
+      }
+
+      await Swal.fire({
+        icon: 'success',
+        title: 'Terminé !',
+        text: data.message,
+        timer: 1500,
+        showConfirmButton: false
+      });
+
+      window.location.reload();
+
+    } catch (error) {
+      Swal.fire('Erreur', error.message, 'error');
+    }
+  });
+});

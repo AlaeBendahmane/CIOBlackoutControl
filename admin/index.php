@@ -180,6 +180,7 @@ require __DIR__ . '/../includes/header.php';
                         <th>DATE ET HEURE DE FIN</th>
                         <th>DURÉE</th>
                         <th>COMMENTAIRE</th>
+                        <th>ACTION</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -224,6 +225,20 @@ require __DIR__ . '/../includes/header.php';
                                 </span>
                             </td>
                             <td class="comment-cell"><?= e($r['comment'] ?: '—') ?></td>
+                            <td>
+                                <?php if (empty($r['end_datetime'])): ?>
+                                    <button
+                                        type="button"
+                                        class="close-blackout-btn"
+                                        data-id="<?= (int) $r['id'] ?>"
+                                        data-start="<?= e(date('Y-m-d\TH:i', strtotime($r['start_datetime']))) ?>"
+                                        data-comment="<?= e($r['comment'] ?? '') ?>">
+                                        Clôturer
+                                    </button>
+                                <?php else: ?>
+                                    <span class="status-completed">Terminée</span>
+                                <?php endif; ?>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
